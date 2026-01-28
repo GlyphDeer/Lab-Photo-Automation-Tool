@@ -1,0 +1,120 @@
+# Lab Photo Automation Tool
+
+## Overview
+
+This repository contains a Python-based utility designed to automate the organization and renaming of laboratory data photos. Developed originally for the EMA3012C Impact Testing Lab, this tool uses Google Gemini's Vision AI to identify handwritten sample numbers on physical specimens and rename the corresponding digital files according to a standardized convention.
+
+The script eliminates the need for manual file renaming, ensures consistent naming conventions (e.g., including material, condition, and view angle), and reduces data processing time for laboratory reports.
+
+## Features
+
+* **AI Vision Recognition:** Automatically detects handwritten numbers (1-10+) on samples.
+* **Prefix Support:** Distinguishes between materials using filename prefixes (e.g., "S_" for Steel, "A_" for Aluminum) to allow for duplicate sample numbers across different materials.
+* **View Detection:** Identifies the camera angle (e.g., Top View vs. Side View) and appends it to the filename.
+* **Customizable Key:** Uses a simple text file (`key.txt`) to map sample IDs to specific experimental conditions (Temperature, Treatment, Test Type).
+* **Missing Data Reporting:** Scans the output to verify that all expected samples and views are present.
+
+## Prerequisites
+
+* Python 3.8 or higher
+* A Google Cloud Project with the Gemini API enabled (or a Google AI Studio API Key)
+
+## Installation
+
+1. **Clone the Repository**
+```bash
+git clone https://github.com/your-username/lab-data-automation.git
+cd lab-data-automation
+
+```
+
+
+2. **Install Dependencies**
+Install the required Python packages using the provided requirements file.
+```bash
+pip install -r requirements.txt
+
+```
+
+
+3. **Configure API Credentials**
+The script requires a valid Google Gemini API Key to function.
+* Create a file named `.env` in the root directory.
+* Add your API key to the file:
+```text
+GEMINI_API_KEY=your_actual_api_key_here
+
+```
+
+
+
+
+
+## Usage
+
+### 1. Prepare Your Data
+
+Move all raw images (JPG, PNG, HEIC) into the same directory as the script.
+
+* **Optional:** If you have duplicate sample numbers (e.g., Sample 1 for Steel and Sample 1 for Aluminum), add a prefix to the raw filenames before running the script:
+* `S_IMG_001.jpg` (for Steel)
+* `A_IMG_002.jpg` (for Aluminum)
+
+
+
+### 2. Configure the Master Key
+
+Edit the `key.txt` file to match your current experiment. Map your sample IDs to the desired output filename data.
+
+**Example content for key.txt:**
+
+```text
+# Format: ID_Pattern = Material, Test_Type, Condition
+
+# Steel Samples (Prefix S_)
+S_1 = Steel, Charpy, HighTemp_Oven
+S_2 = Steel, Charpy, LowTemp_LN2
+
+# Aluminum Samples (Prefix A_)
+A_1 = Aluminum, Charpy, HighTemp_Oven
+A_2 = Aluminum, Charpy, LowTemp_LN2
+
+```
+
+### 3. Run the Script
+
+Execute the Python script from your terminal:
+
+```bash
+python universal_lab_renamer.py
+
+```
+
+The script will iterate through all images, send them to the AI model for identification, and rename them locally based on the logic defined in `key.txt`.
+
+## Project Structure
+
+```text
+/
+├── universal_lab_renamer.py    # Main automation script
+├── key.txt                     # Configuration file for sample mapping
+├── requirements.txt            # Python dependencies
+├── .env                        # API Key storage (not committed to repo)
+├── README.md                   # Project documentation
+└── [Image Files]               # Your raw lab photos go here
+
+```
+
+## Troubleshooting
+
+**Error: ModuleNotFoundError: No module named 'dotenv'**
+Ensure you have installed the requirements using `pip install -r requirements.txt`.
+
+**Error: API Key not found**
+Ensure you have created the `.env` file correctly or exported the variable `GEMINI_API_KEY` in your terminal session.
+
+**Script misidentifies a sample number**
+The AI relies on visual clarity. If a sample is mislabeled, you can manually rename the file. The script prints a log of all renaming actions for review.
+
+## License
+This project is open-source and available for educational and academic use.

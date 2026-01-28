@@ -1,0 +1,27 @@
+# ==========================================
+# MASTER KEY TEMPLATE
+# ==========================================
+# USAGE:
+# 1. Update the list below with your new lab samples.
+# 2. Save this file as "key.txt" in the same folder as the photos.
+# 3. Run the python script.
+# ==========================================
+
+# --- STYLE A: Simple (Sample 1 = Material X) ---
+# Use this if you only have one set of numbers (1-10).
+# Sample_01 = Steel, Tensile_Test, RoomTemp
+# Sample_02 = Steel, Tensile_Test, RoomTemp
+# Sample_03 = Aluminum, Tensile_Test, RoomTemp
+
+# --- STYLE B: Prefixes (S_1 = Steel, A_1 = Aluminum) ---
+# Use this if you have duplicate numbers for different materials.
+# (Remember to add 'S_' or 'A_' to your raw filenames first!)
+# S_1 = Steel, Impact, HighTemp
+# S_2 = Steel, Impact, LowTemp
+# A_1 = Aluminum, Impact, RoomTemp
+# A_2 = Aluminum, Impact, RoomTemp
+
+# --- NON-SAMPLE PHOTOS ---
+# The script will try to identify these if you list them.
+# Machine_Photo = Testing_Machine_Overview
+# Group_Photo = All_Samples_Top_View
