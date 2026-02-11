@@ -7,21 +7,49 @@
 # 3. Run the python script.
 # ==========================================
 
-# --- STYLE A: Simple (Sample 1 = Material X) ---
-# Use this if you only have one set of numbers (1-10).
+# --- DETECTED FILES FROM DIRECTORY ---
+
+# 1. KNOWN FILES (Pre-identified from filename)
+0 Aluminum A Scope.MP.jpg = 2026-02-11_Aluminum_Hardness_0C_Sample_A_Scope.jpg
+Aluminum Ice Water A.MP.jpg = 2026-02-11_Aluminum_Hardness_0C_Sample_A_Machine.jpg
+Carbon Fiber Weave Machine.MP.jpg = 2026-02-11_CarbonFiber_Hardness_Condition_Weave_Machine.jpg
+Carbon Fiber Weave Scope.MP.jpg = 2026-02-11_CarbonFiber_Hardness_Condition_Weave_Scope.jpg
+Carbon Rod Machine.MP.jpg = 2026-02-11_CarbonRod_Hardness_Condition_Sample_Rod_Machine.jpg
+Carbon Rod Scope.MP.jpg = 2026-02-11_CarbonRod_Hardness_Condition_Sample_Rod_Scope.jpg
+Copper Scope.jpg = 2026-02-11_Copper_Hardness_Condition_Sample_Scope.jpg
+Machine Aluminum A Dry Ice.MP.jpg = 2026-02-11_Aluminum_Hardness_-79C_Sample_A_Machine.jpg
+Microscopy Slide Machine.MP.jpg = 2026-02-11_MicroscopySlide_Hardness_Condition_Machine.jpg
+Microscopy Slide Scope.MP.jpg = 2026-02-11_MicroscopySlide_Hardness_Condition_Scope.jpg
+Scope Dry Ice Aluminum A.MP.jpg = 2026-02-11_Aluminum_Hardness_-79C_Sample_A_Scope.jpg
+Scope Steel A Ice Water.MP.jpg = 2026-02-11_Steel_Hardness_0C_Sample_A_Scope.jpg
+Steel A 400 Degrees Machine.MP.jpg = 2026-02-11_Steel_Hardness_400C_Sample_A_Machine.jpg
+Steel A 400 Degrees Scope.MP.jpg = 2026-02-11_Steel_Hardness_400C_Sample_A_Scope.jpg
+Steel A Room Temp Scope.MP.jpg = 2026-02-11_Steel_Hardness_22C_Sample_A_Scope.jpg
+Steel A Room temp Machine.MP.jpg = 2026-02-11_Steel_Hardness_22C_Sample_A_Machine.jpg
+White PVC Machine.MP.jpg = 2026-02-11_PVC_Hardness_Condition_White_Machine.jpg
+White PVC Scope.MP.jpg = 2026-02-11_PVC_Hardness_Condition_White_Scope.jpg
+copper machine.MP.jpg = 2026-02-11_Copper_Hardness_Condition_Machine.jpg
+
+# 2. SCANNED FILES (To be identified by AI or Manual Input)
+# (Leave blank to let AI guess based on visual content, or fill in if you know the file)
+Scanned_20260211-1036.jpg = 
+Scanned_20260211-1038.jpg = 
+Scanned_20260211-1041.jpg = 
+Scanned_20260211-1043.jpg = 
+Scanned_20260211-1044.jpg = 
+Scanned_20260211-1045.jpg = 
+Scanned_20260211-1046.jpg = 
+Scanned_20260211-1050.jpg = 
+Scanned_20260211-1051.jpg = 
+Scanned_20260211-1052.jpg = 
+
+# --- EXAMPLES ---
 # Sample_01 = Steel, Tensile_Test, RoomTemp
-# Sample_02 = Steel, Tensile_Test, RoomTemp
-# Sample_03 = Aluminum, Tensile_Test, RoomTemp
-
-# --- STYLE B: Prefixes (S_1 = Steel, A_1 = Aluminum) ---
-# Use this if you have duplicate numbers for different materials.
-# (Remember to add 'S_' or 'A_' to your raw filenames first!)
 # S_1 = Steel, Impact, HighTemp
-# S_2 = Steel, Impact, LowTemp
-# A_1 = Aluminum, Impact, RoomTemp
-# A_2 = Aluminum, Impact, RoomTemp
-
-# --- NON-SAMPLE PHOTOS ---
-# The script will try to identify these if you list them.
-# Machine_Photo = Testing_Machine_Overview
-# Group_Photo = All_Samples_Top_View
+#
+# --- VIEW TYPES ---
+# The script supports:
+# - Scope (Microscope)
+# - Machine (Equipment Overview)
+# - Machine_Reading (Close-up of display)
+# - Notecard (White card with text)
