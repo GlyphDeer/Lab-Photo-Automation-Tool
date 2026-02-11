@@ -18,6 +18,7 @@ API_KEY = os.environ.get("GEMINI_API_KEY")
 # Look for files in the SAME folder as this script
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 KEY_PATH = os.path.join(BASE_DIR, "key.txt")
+TEMPLATE_PATH = os.path.join(BASE_DIR, "key_template.txt")  # Fallback
 MODEL_NAME = "models/gemini-2.0-flash"
 
 if not API_KEY:
@@ -35,19 +36,52 @@ def get_ai_renaming_suggestion(file_path, key_content):
     
     filename = os.path.basename(file_path)
     
+    # Get creation date
+    try:
+        creation_time = os.path.getctime(file_path)
+        date_str = time.strftime('%Y-%m-%d', time.localtime(creation_time))
+    except Exception:
+        date_str = time.strftime('%Y-%m-%d') # Fallback to today
+
     # This prompt is generic enough for ANY Lab (Tensile, Hardness, etc.)
     prompt = f"""
     You are a Lab Data Assistant.
     
     --- INPUT ---
     Filename: "{filename}"
-    Task: Identify the sample ID (number/letter) in the image and rename it based on the Master Key.
+    File Creation Date: "{date_str}"
+    Task: Rename this file based on the Master Key and strict formatting rules.
     
     --- RULES ---
-    1. Look for handwritten numbers/labels on the object.
-    2. Check the filename for prefixes (e.g., 'S_' for Steel) if the Key uses them.
-    3. Detect the View/Angle (e.g., "Top_View", "Side_View", "Fracture_Surface") if visible.
-    4. Match the identified ID to the Master Key below.
+    1. **PRIORITY**: Check if the EXACT filename exists in the Master Key. If so, use the mapped value.
+       - Example: "0 Aluminum A Scope.MP.jpg = 2026-02-11_Aluminum_Hardness_0C_Sample_A_Scope.jpg" -> New Name: "2026-02-11_Aluminum_Hardness_0C_Sample_A_Scope.jpg"
+    
+    2. **STRICT FORMAT**: All files MUST be renamed to:
+       `YYYY-MM-DD_Material_Hardness_Condition_SampleID_View.jpg`
+       
+       - **YYYY-MM-DD**: Use "{date_str}" unless key specifies otherwise.
+       - **Material**: Aluminum, Steel, Copper, CarbonFiber, CarbonRod, PVC, MicroscopySlide.
+       - **Condition**: Map terms:
+         - "Ice Water" -> "0C"
+         - "Dry Ice" -> "-79C"
+         - "Room Temp" -> "22C"
+         - "400 Degrees" -> "400C"
+         - If unknown -> "Condition"
+       - **SampleID**: "Sample_A", "Sample_B", etc. If unknown -> "Sample_Unknown".
+       - **View**: 
+         - **Scope**: Microscope view (circular/texture).
+         - **Machine**: Overview of the testing equipment.
+         - **Machine_Reading**: Close-up of digital display/dial.
+         - **Notecard**: White card with handwritten data.
+       
+       - Example: "Aluminum Ice Water A.MP.jpg" -> "{date_str}_Aluminum_Hardness_0C_Sample_A_Machine.jpg"
+    
+    3. **VISUAL ID**: If the filename is generic (e.g., "Scanned_..."), look at the image content.
+       - **Notecard**: Look for white index cards with text.
+       - **Machine_Reading**: Look for digital displays.
+       - Identify material properties for other views.
+    
+    4. **Output Format**: Return JSON ONLY.
     
     --- MASTER KEY ---
     {key_content}
@@ -55,8 +89,8 @@ def get_ai_renaming_suggestion(file_path, key_content):
 
     Return JSON ONLY:
     {{
-        "new_filename": "Material_Condition_Sample01_Side_View.jpg",
-        "reasoning": "Found #1, Key maps Sample_01 to Steel/Heat."
+        "new_filename": "{date_str}_Steel_Hardness_22C_Sample_A_Notecard.jpg",
+        "reasoning": "Direct map in key found." OR "Image shows a notecard for Sample A."
     }}
     """
 
@@ -76,11 +110,17 @@ def get_ai_renaming_suggestion(file_path, key_content):
 
 # --- 3. MAIN LOOP ---
 def main():
+    # Check for key.txt, fallback to key_template.txt
+    final_key_path = KEY_PATH
     if not os.path.exists(KEY_PATH):
-        print(f"❌ Error: 'key.txt' not found in {BASE_DIR}")
-        return
+        if os.path.exists(TEMPLATE_PATH):
+            print(f"⚠️ 'key.txt' not found, using 'key_template.txt' instead.")
+            final_key_path = TEMPLATE_PATH
+        else:
+            print(f"❌ Error: Neither 'key.txt' nor 'key_template.txt' found in {BASE_DIR}")
+            return
 
-    with open(KEY_PATH, 'r') as f:
+    with open(final_key_path, 'r') as f:
         key_content = f.read()
 
     # Scan for common image formats

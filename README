@@ -8,10 +8,18 @@ The script eliminates the need for manual file renaming, ensures consistent nami
 
 ## Features
 
-* **AI Vision Recognition:** Automatically detects handwritten numbers (1-10+) on samples.
-* **Prefix Support:** Distinguishes between materials using filename prefixes (e.g., "S_" for Steel, "A_" for Aluminum) to allow for duplicate sample numbers across different materials.
-* **View Detection:** Identifies the camera angle (e.g., Top View vs. Side View) and appends it to the filename.
-* **Customizable Key:** Uses a simple text file (`key.txt`) to map sample IDs to specific experimental conditions (Temperature, Treatment, Test Type).
+## Features
+
+* **AI Vision Recognition:** Automatically detects handwritten numbers (1-10+) and view types (Scope, Machine, Notecard, etc.).
+* **Strict Naming Convention:** Enforces a standardized format: `YYYY-MM-DD_Material_Hardness_Condition_SampleID_View.jpg`.
+* **Dynamic Date Extraction:** Pulls the original creation date from the file metadata to ensure accurate chronological sorting.
+* **Smart Mapping:** Automatically converts descriptive filenames (e.g., "Aluminum Ice Water") to specific conditions (e.g., "-196C", "0C", "400C").
+* **Customizable Key:** Uses `key_template.txt` (or `key.txt`) to map specific files or conditions.
+* **View Detection:** Identifies the camera angle/type:
+    * **Scope:** Microscope view.
+    * **Machine:** Equipment overview.
+    * **Machine_Reading:** Close-up of digital displays.
+    * **Notecard:** Handwritten data cards.
 * **Missing Data Reporting:** Scans the output to verify that all expected samples and views are present.
 
 ## Prerequisites
@@ -64,22 +72,21 @@ Move all raw images (JPG, PNG, HEIC) into the same directory as the script.
 
 ### 2. Configure the Master Key
 
-Edit the `key.txt` file to match your current experiment. Map your sample IDs to the desired output filename data.
+The script now provides a `key_template.txt` file that automatically populates with all images found in the directory.
 
-**Example content for key.txt:**
+1.  Open `key_template.txt`.
+2.  Fill in the mapping for each file. You can map directly to a new filename or leave it blank to let the AI guess.
+3.  **Strict Format:** The target filename **MUST** follow this structure:
+    `YYYY-MM-DD_Material_Hardness_Condition_SampleID_View.jpg`
 
+    *   **Condition:** Examples: `0C` (Ice Water), `-79C` (Dry Ice), `22C` (Room Temp), `400C` (Oven).
+    *   **View:** `Scope`, `Machine`, `Machine_Reading`, `Notecard`.
+
+**Example key entry:**
 ```text
-# Format: ID_Pattern = Material, Test_Type, Condition
-
-# Steel Samples (Prefix S_)
-S_1 = Steel, Charpy, HighTemp_Oven
-S_2 = Steel, Charpy, LowTemp_LN2
-
-# Aluminum Samples (Prefix A_)
-A_1 = Aluminum, Charpy, HighTemp_Oven
-A_2 = Aluminum, Charpy, LowTemp_LN2
-
+0 Aluminum A Scope.MP.jpg = 2026-02-11_Aluminum_Hardness_0C_Sample_A_Scope.jpg
 ```
+(You can rename `key_template.txt` to `key.txt` if you prefer, but the script checks both.)
 
 ### 3. Run the Script
 
